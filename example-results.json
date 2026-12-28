@@ -1,0 +1,50 @@
+{
+  "description": "One local run of each prompt/case combination, for illustration rather than benchmarking.",
+  "runner": "Promptfoo 0.122.0",
+  "model": "Ollama qwen3-vl:4b-instruct",
+  "generated_on": "2026-12-28",
+  "results": [
+    {
+      "case": "Completed work, a decision, and an uncommitted suggestion",
+      "prompt_variant": "Original prompt",
+      "pass": false,
+      "reason": "Expected exactly 2 action items; got 5.",
+      "model_output": "[\n  {\n    \"task\": \"Send the revised onboarding checklist\",\n    \"owner\": \"Priya\",\n    \"deadline\": \"Thursday\"\n  },\n  {\n    \"task\": \"Update the FAQ\",\n    \"owner\": \"Alex\",\n    \"deadline\": \"Yesterday\"\n  },\n  {\n    \"task\": \"Set the launch date to June 19\",\n    \"owner\": null,\n    \"deadline\": null\n  },\n  {\n    \"task\": \"Confirm room booking\",\n    \"owner\": null,\n    \"deadline\": null\n  },\n  {\n    \"task\": \"Decide whether to send out a survey\",\n    \"owner\": null,\n    \"deadline\": null\n  }\n]"
+    },
+    {
+      "case": "Completed work, a decision, and an uncommitted suggestion",
+      "prompt_variant": "Deliberately overfitted prompt",
+      "pass": true,
+      "reason": "All assertions passed",
+      "model_output": "[\n  {\n    \"task\": \"send the revised onboarding checklist\",\n    \"owner\": \"Priya\",\n    \"deadline\": \"Thursday\"\n  },\n  {\n    \"task\": \"confirm the room booking\",\n    \"owner\": null,\n    \"deadline\": null\n  }\n]"
+    },
+    {
+      "case": "Completed work, a decision, and an uncommitted suggestion",
+      "prompt_variant": "Revised prompt",
+      "pass": true,
+      "reason": "All assertions passed",
+      "model_output": "[\n  {\n    \"task\": \"send the revised onboarding checklist\",\n    \"owner\": \"Priya\",\n    \"deadline\": \"Thursday\"\n  },\n  {\n    \"task\": \"confirm the room booking\",\n    \"owner\": null,\n    \"deadline\": null\n  }\n]"
+    },
+    {
+      "case": "A similar suggestion is now a real action item",
+      "prompt_variant": "Original prompt",
+      "pass": false,
+      "reason": "Expected exactly 2 action items; got 3.",
+      "model_output": "[{\"task\":\"Draft the customer survey\",\"owner\":\"Morgan\",\"deadline\":\"Friday\"},{\"task\":\"Host a webinar\",\"owner\":null,\"deadline\":null},{\"task\":\"Arrange a practice run\",\"owner\":null,\"deadline\":null}]"
+    },
+    {
+      "case": "A similar suggestion is now a real action item",
+      "prompt_variant": "Deliberately overfitted prompt",
+      "pass": false,
+      "reason": "Expected exactly 2 action items; got 1.",
+      "model_output": "[\n  {\n    \"task\": \"arrange a practice run\",\n    \"owner\": null,\n    \"deadline\": null\n  }\n]"
+    },
+    {
+      "case": "A similar suggestion is now a real action item",
+      "prompt_variant": "Revised prompt",
+      "pass": true,
+      "reason": "All assertions passed",
+      "model_output": "[\n  {\n    \"task\": \"draft the customer survey\",\n    \"owner\": \"Morgan\",\n    \"deadline\": \"Friday\"\n  },\n  {\n    \"task\": \"arrange a practice run\",\n    \"owner\": null,\n    \"deadline\": null\n  }\n]"
+    }
+  ]
+}

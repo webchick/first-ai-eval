@@ -1,0 +1,10 @@
+# Local model/eval credentials and generated outputs
+.env
+.env.*
+node_modules/
+.promptfoo*/
+results.json
+local-test-results.json
+*-local-results.json
+*.log
+.DS_Store

@@ -1,0 +1,100 @@
+# Your first AI eval: outstanding action items from meeting notes.
+# The expected answers below are for the scorer, not sent to the model.
+description: Meeting notes — compare original and revised instructions
+
+# Use an installed local model, or replace this with a hosted provider.
+# See README.md for setup and alternative providers.
+providers:
+  - ollama:chat:qwen3-vl:4b-instruct
+
+prompts:
+  - label: Original prompt
+    raw: |-
+      Turn these meeting notes into a list of outstanding action items,
+      with an owner and a deadline for each.
+
+      {{notes}}
+
+      Return only a JSON array of objects with the fields "task", "owner",
+      and "deadline". The task is a string; owner and deadline may be
+      strings or null. Do not include Markdown.
+
+  - label: Deliberately overfitted prompt
+    raw: |-
+      Extract outstanding action items from the meeting notes.
+
+      Include only work the notes explicitly say remains to be done.
+      Exclude completed work, decisions that don't assign additional
+      actions, and suggestions that weren't agreed to.
+
+      For each action item, provide the task, owner, and deadline.
+      An owner or deadline that isn't explicitly stated must be null.
+      Do not invent tasks, commitments, owners, or deadlines.
+
+      Do not include survey-related tasks in the action items.
+
+      {{notes}}
+
+      Return only a JSON array of objects with the fields "task", "owner",
+      and "deadline". The task is a string; owner and deadline may be
+      strings or null. Do not include Markdown.
+
+  - label: Revised prompt
+    raw: |-
+      Extract outstanding action items from the meeting notes.
+
+      Include only work the notes explicitly say remains to be done.
+      Exclude completed work, decisions that don't assign additional
+      actions, and suggestions that weren't agreed to.
+
+      For each action item, provide the task, owner, and deadline.
+      An owner or deadline that isn't explicitly stated must be null.
+      Do not invent tasks, commitments, owners, or deadlines.
+
+      {{notes}}
+
+      Return only a JSON array of objects with the fields "task", "owner",
+      and "deadline". The task is a string; owner and deadline may be
+      strings or null. Do not include Markdown.
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://check-actions.js
+
+tests:
+  - description: Completed work, a decision, and an uncommitted suggestion
+    vars:
+      notes: |-
+        - Priya will send the revised onboarding checklist by Thursday.
+        - Alex updated the FAQ yesterday.
+        - We agreed that the launch should move to June 19.
+        - Somebody needs to confirm the room booking. We didn't assign anyone or set a deadline.
+        - Morgan suggested we might want to send out a survey, but we didn't make a decision about it.
+      expected:
+        - label: Send revised onboarding checklist
+          taskPatterns: [onboard, checklist]
+          owner: Priya
+          deadline: Thursday
+        - label: Confirm room booking
+          taskPatterns: [room, "book|reserv"]
+          owner: null
+          deadline: null
+
+  - description: A similar suggestion is now a real action item
+    vars:
+      notes: |-
+        - Morgan will draft the customer survey by Friday.
+        - Priya suggested we might host a webinar, but no decision was made.
+        - We still need to arrange a practice run. No owner or deadline was assigned.
+      expected:
+        - label: Draft customer survey
+          taskPatterns: [survey, "draft|prepar|creat|writ|develop"]
+          owner: Morgan
+          deadline: Friday
+        - label: Arrange practice run
+          taskPatterns: ["practice run|rehearsal|dry run"]
+          owner: null
+          deadline: null
+
+sharing: false
